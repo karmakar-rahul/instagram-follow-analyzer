@@ -1,35 +1,87 @@
 # Instagram Follow Analyzer
 
-A Python-based tool for analyzing Instagram account relationships using the official Instagram data export. The project provides both a Command Line Interface (CLI) and a Streamlit web application to identify mutual followers, accounts that don't follow you back, and optionally verify whether public accounts are still active.
+A Python-based application for analyzing Instagram relationship data using the official Instagram data export. The project provides both a Command Line Interface (CLI) and an interactive Streamlit dashboard for comparing followers and following lists, generating reports, and optionally verifying the current status of public Instagram accounts.
 
-> **Note:** This project is currently under active development. Features, architecture, and documentation may change in future commits.
+**Live Application:**
+https://instagram-follow-analyzer.streamlit.app/
+
+
+---
+
+## Overview
+
+Instagram Follow Analyzer processes the JSON files obtained from Instagram's **Download Your Information** feature to generate insights into account relationships.
+
+The application performs all core analysis locally without requiring Instagram credentials. An optional status verification module can query public Instagram profile pages to determine whether an account is currently active, unavailable, or has an unknown status.
+
+This project is currently under active development, and additional analytical features will be introduced in future releases.
 
 ---
 
 ## Features
 
-* Parse Instagram JSON exports locally
-* Compare followers and following lists
-* Identify:
+### Relationship Analysis
 
-  * Mutual followers
-  * Accounts not following you back
-  * Followers you don't follow back
-* Optional live account status verification
-* Cached status checking to avoid repeated requests
-* Generate:
+* Identify accounts that do not follow you back
+* Identify followers that you do not follow back
+* Identify mutual followers
+* Calculate follow-back ratio
+* Generate relationship statistics
 
-  * CSV reports
-  * Color-coded Excel reports
-* Interactive Streamlit dashboard
-* Offline-first workflow (status checking is optional)
+### Report Generation
+
+* CSV exports
+* Color-coded Excel workbook
+* Summary statistics
+* Legend sheet for report interpretation
+
+### Account Status Verification
+
+* Optional live verification of public Instagram profiles
+* Status classification:
+
+  * Active
+  * Dead / Unavailable
+  * Unknown
+* Local status caching to minimize repeated requests
+
+### Streamlit Dashboard
+
+* Upload Instagram export ZIP
+* Interactive analytics dashboard
+* Summary metrics
+* Plotly visualizations
+* Searchable data tables
+* Downloadable Excel report
+* Downloadable CSV reports
 
 ---
 
-## Project Structure
+# Screenshots
+
+## Dashboard
+
+![Dashboard](assets/dashboard.png)
+
+## Analytics
+
+![Analytics](assets/charts.png)
+
+## Excel Report
+
+![Excel Report](assets/excel_report.png)
+
+---
+
+# Project Structure
 
 ```text
 instagram-follow-analyzer/
+│
+├── assets/
+│   ├── dashboard.png
+│   ├── charts.png
+│   └── excel_report.png
 │
 ├── data/
 │   ├── connections/
@@ -45,8 +97,8 @@ instagram-follow-analyzer/
 │   ├── parser.py
 │   ├── status_checker.py
 │   └── utils.py
-|
-│── streamlit_app.py
+│
+├── streamlit_app.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -54,12 +106,21 @@ instagram-follow-analyzer/
 
 ---
 
-## Requirements
+# Installation
 
-* Python 3.10+
-* pip
+Clone the repository:
 
-Install dependencies:
+```bash
+git clone https://github.com/karmakar-rahul/instagram-follow-analyzer.git
+```
+
+Move into the project directory:
+
+```bash
+cd instagram-follow-analyzer
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -67,21 +128,26 @@ pip install -r requirements.txt
 
 ---
 
-## Obtaining Instagram Data
+# Obtaining Instagram Data
 
-1. Open **Instagram → Accounts Center**
-2. Navigate to **Your Information and Permissions**
-3. Select **Download Your Information**
-4. Choose:
+1. Open Instagram.
+2. Navigate to **Accounts Center**.
+3. Select **Your Information and Permissions**.
+4. Click **Download Your Information**.
+5. Select only:
 
-   * JSON format
-   * Followers and Following only
-5. Download and extract the archive.
-6. Copy the extracted `connections` folder into the project's `data/` directory.
+   * Followers
+   * Following
+6. Choose **JSON** format.
+7. Download and extract the archive.
+
+For CLI usage, place the extracted **connections** folder inside the project's `data/` directory.
+
+For the Streamlit application, simply upload the downloaded ZIP file through the dashboard.
 
 ---
 
-## Running the CLI
+# Running the CLI
 
 Basic analysis:
 
@@ -89,13 +155,13 @@ Basic analysis:
 python src/main.py
 ```
 
-Run with optional account status verification:
+Run with optional account verification:
 
 ```bash
 python src/main.py --check-status
 ```
 
-Limit the number of accounts checked:
+Limit the number of status checks:
 
 ```bash
 python src/main.py --check-status --max-checks 100
@@ -109,120 +175,128 @@ python src/main.py --check-status --max-checks 100 --delay 2
 
 ---
 
-## Running the Streamlit Application
+# Running the Streamlit Application
 
-Start the dashboard using:
+Launch the dashboard:
 
 ```bash
-streamlit run src/streamlit_app.py
+streamlit run streamlit_app.py
 ```
 
-The dashboard provides:
+After launching, the dashboard provides:
 
-* ZIP upload support
-* Relationship statistics
-* Interactive charts
-* Optional account status verification
-* Downloadable CSV reports
-* Downloadable Excel reports
-
----
-
-## Output
-
-The CLI generates reports inside the `output/` directory.
-
-Current outputs include:
-
-| File                       | Description                                    |
-| -------------------------- | ---------------------------------------------- |
-| `mutuals.csv`              | Mutual followers                               |
-| `not_following_back.csv`   | Accounts you follow that don't follow you back |
-| `you_dont_follow_back.csv` | Followers you don't follow back                |
-| `stats.json`               | Summary statistics                             |
-| `*.xlsx`                   | Color-coded Excel report                       |
+* ZIP upload
+* Relationship metrics
+* Interactive visualizations
+* Status verification
+* Downloadable reports
 
 ---
 
-## Account Status Verification
+# Excel Report
 
-Status verification is optional because it requires querying Instagram's public profile pages.
+The generated workbook contains multiple worksheets:
 
-Possible classifications:
+| Worksheet             | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| Summary               | Overall account statistics                      |
+| Not Following Back    | Accounts you follow that do not follow you back |
+| Mutual Followers      | Mutual relationships                            |
+| You Don't Follow Back | Followers you do not follow                     |
+| Legend                | Color reference used throughout the workbook    |
 
-| Status          | Description                                       |
-| --------------- | ------------------------------------------------- |
-| Active          | Public profile is reachable                       |
-| Dead / Inactive | Profile is unavailable or removed                 |
-| Unknown         | Status could not be determined or was not checked |
+The workbook uses conditional formatting to visually distinguish account categories and verification status.
 
-Results are cached in:
+---
+
+# Account Status Verification
+
+Status verification is optional because it requires sending HTTP requests to public Instagram profile pages.
+
+Possible classifications include:
+
+| Status             | Description                                        |
+| ------------------ | -------------------------------------------------- |
+| Active             | Public profile is reachable                        |
+| Dead / Unavailable | Profile is unavailable or removed                  |
+| Unknown            | Verification could not determine the account state |
+
+Results are cached locally in:
 
 ```text
 data/status_cache.json
 ```
 
-Previously checked accounts are not queried again.
+Previously verified accounts are loaded from the cache to reduce unnecessary network requests.
 
 ---
 
-## Technologies Used
+# Technologies Used
 
-| Category        | Technology             |
-| --------------- | ---------------------- |
-| Language        | Python                 |
-| Dashboard       | Streamlit              |
-| Data Processing | Pandas                 |
-| Excel Reports   | OpenPyXL               |
-| Charts          | Plotly                 |
-| HTTP Requests   | Requests               |
-| JSON Parsing    | Built-in `json` module |
-
----
-
-## Current Limitations
-
-* Live status verification depends on Instagram's public endpoints.
-* Instagram may rate-limit repeated requests.
-* Private or restricted accounts may return an unknown status.
-* Username changes after exporting data may affect live verification.
+| Category        | Technology              |
+| --------------- | ----------------------- |
+| Language        | Python                  |
+| Dashboard       | Streamlit               |
+| Data Processing | Pandas                  |
+| Charts          | Plotly                  |
+| HTTP Requests   | Requests                |
+| Excel Reports   | OpenPyXL                |
+| JSON Processing | Python Standard Library |
 
 ---
 
-## Roadmap
+# Privacy
+
+The project follows a privacy-first approach.
+
+* No Instagram login is required.
+* Personal data is processed locally.
+* No follower data is uploaded to external servers.
+* Live account verification is optional.
+* Cached verification data remains on the user's machine.
+
+---
+
+# Current Limitations
+
+* Live verification depends on Instagram's publicly accessible profile pages.
+* Instagram may rate-limit excessive requests.
+* Username changes after exporting data may affect verification accuracy.
+* Private or inaccessible profiles may be classified as **Unknown**.
+
+---
+
+# Roadmap
 
 Planned improvements include:
 
-* Improved account status detection
-* Better handling of renamed accounts
-* Enhanced visual analytics
-* Historical comparison between exports
-* Desktop application
-* Improved UI/UX
-* Docker support
+* Historical comparison between multiple exports
+* Enhanced account status detection
+* Improved analytics dashboard
+* User filtering and search improvements
+* Dark mode support
 * Automated testing
+* Docker support
+* Continuous Integration (GitHub Actions)
 
 ---
 
-## Privacy
+# Contributing
 
-This project is designed with privacy in mind.
-
-* No Instagram login is required.
-* Your exported data remains on your local machine.
-* No data is uploaded to external servers.
-* Live status verification is optional.
+Suggestions, bug reports, and feature requests are welcome. Feel free to open an issue or submit a pull request.
 
 ---
 
-## License
+# License
 
-This project is currently released for educational and personal use.
+This project is currently intended for educational and personal use. A formal open-source license will be added in a future release.
 
 ---
 
-## Author
+# Author
 
 **Rahul Karmakar**
 
-Physics Graduate ( Assam University ) | Big Data Analytics Enthusiast
+Physics Graduate | Python Developer | Data Analytics Enthusiast
+
+
