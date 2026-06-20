@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Streamlit cache
+.streamlit/
+
+# Project output
+output/
+
+# User data
+data/
+
+# Cache
+*.log
+status_cache.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Instagram exports
+*.zip
